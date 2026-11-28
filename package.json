@@ -1,0 +1,63 @@
+{
+  "name": "oriant-marketing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Margo \u00e2\u20ac\u201d the done-for-you AI workforce. Learns the business, drafts the team, proves it in a sandbox, keeps the owner in control.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/next-prod.mjs build",
+    "start": "node scripts/next-prod.mjs start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs",
+    "verify:discovery": "node scripts/verify-live-draft.mjs && node scripts/verify-live-draft-tools.mjs && node scripts/verify-open-discovery-plan.mjs",
+    "verify:design-live": "node scripts/verify-live-design-server.mjs && node scripts/verify-live-design-tools.mjs",
+    "verify:rehearsal": "node scripts/verify-brightpath-rehearsal.mjs && node scripts/verify-bakehouse.mjs && node scripts/verify-harborline-onboarding.mjs && node scripts/verify-harborline-invoices.mjs && node scripts/verify-harborline-runtime.mjs",
+    "verify:m0": "node scripts/verify.mjs m0",
+    "verify:m1": "node scripts/verify.mjs m1",
+    "verify:m2": "node scripts/verify.mjs m2",
+    "verify:m3": "node scripts/verify.mjs m3",
+    "verify:m4": "node scripts/verify.mjs m4",
+    "verify:m5": "node scripts/verify.mjs m5",
+    "verify:m6": "node scripts/verify.mjs m6",
+    "verify:m7": "node scripts/verify.mjs m7",
+    "verify:ingest": "node scripts/verify.mjs ingest",
+    "verify:e2e": "node scripts/verify.mjs e2e",
+    "verify:collect": "node scripts/verify.mjs collect",
+    "verify:tools": "node scripts/verify.mjs tools",
+    "verify:planstate": "node scripts/verify.mjs planstate",
+    "verify:pg": "node scripts/verify.mjs pg",
+    "verify:int": "node scripts/verify.mjs integration",
+    "sandbox:bundle": "node scripts/bundle-sandbox-runner.mjs",
+    "daytona:check": "node scripts/daytona-check.mjs",
+    "db:check": "node scripts/db-check.mjs"
+  },
+  "dependencies": {
+    "@composio/core": "^0.14.1",
+    "@daytonaio/sdk": "^0.201.0",
+    "@langchain/core": "^1.2.8",
+    "@langchain/langgraph": "^1.4.10",
+    "@supabase/supabase-js": "^2.111.0",
+    "framer-motion": "^12.42.2",
+    "lenis": "^1.3.25",
+    "lucide-react": "^1.25.0",
+    "next": "^15.4.0",
+    "postgres": "^3.4.9",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "0.28.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.4.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

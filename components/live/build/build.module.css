@@ -1,0 +1,348 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   components/live/build/build.module.css — the live Agent Factory's own layout.
+   Everything visual comes from app/app/app.css (`.oa` scope): surfaces, type
+   scale, buttons, `.oa-status--*` badges, focus rings, easing. Nothing below
+   invents a colour, a radius or a font.
+
+   THIS FILE SHRANK ON PURPOSE. The job cards, terminal, progress bars and
+   drawer now come from components/live/build/ui/build.module.css — the mock's
+   stylesheet, copied verbatim, because the owner asked for the mock's look on
+   the live screen. What remains here is the layout the mock never had a reason
+   to draw: the plan-source notice, the change-stream line, the failure and
+   unheard boxes, the last-build report, and the stray-jobs list. Colour is
+   never the signal in any of them — every tinted surface sits beside a word
+   that says the same thing, so a build read in greyscale is exactly as legible.
+
+   The plan-source notice is sized like a headline, not a footnote. It is the
+   one thing somebody looking at four freshly built agents must not miss, and
+   the whole reason it is stated so loudly is that a demo plan and a real one
+   look identical everywhere else on the page.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+
+.head {
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.headTitles {
+  display: grid;
+  gap: 8px;
+  max-width: 64ch;
+}
+
+.headTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* The header's action column: the mock's button row on top, then the force
+   checkbox and the one-line "building writes" reminder beneath it. */
+.headActions {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+  max-width: 380px;
+}
+
+.forceLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--oa-muted-strong);
+  cursor: pointer;
+  max-width: 46ch;
+}
+
+.forceLabel input {
+  margin-top: 2px;
+  flex: none;
+}
+
+/* ── The plan-source notice ────────────────────────────────────────────────
+   Deliberately the loudest thing on the page after the h1. See the header. */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--oa-border);
+  border-left-width: 5px;
+  border-radius: var(--oa-r-card);
+  background: var(--oa-surface);
+}
+
+.noticeIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--oa-surface);
+  display: grid;
+  place-items: center;
+}
+
+.noticeText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: 82ch;
+}
+
+.noticeTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.noticeBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* The runtime's own sentence, set apart from ours so the two are never confused. */
+.noticeDetail {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--oa-r-inner);
+  background: var(--oa-bg-alt);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--oa-muted-strong);
+}
+
+.noticeIngested {
+  border-color: var(--oa-teal-deep);
+  background: var(--oa-soft-teal);
+  color: var(--oa-teal-deep);
+}
+
+.noticeIngested .noticeIcon {
+  color: var(--oa-teal-deep);
+}
+
+.noticeFixture {
+  border-color: var(--oa-amber-border);
+  background: var(--oa-soft-amber);
+  color: var(--oa-amber-ink);
+}
+
+.noticeFixture .noticeIcon {
+  color: var(--oa-amber-ink);
+}
+
+.noticeUnknown {
+  border-color: var(--oa-border-strong);
+  background: var(--oa-bg-alt);
+  color: var(--oa-ink);
+}
+
+.noticeUnknown .noticeIcon {
+  color: var(--oa-muted-strong);
+}
+
+/* ── The change-stream line ────────────────────────────────────────────── */
+
+.stream {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--oa-muted-strong);
+}
+
+.streamState {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 460px;
+}
+
+.streamState svg {
+  align-self: center;
+  flex: none;
+}
+
+.streamWord {
+  font-weight: 800;
+  color: var(--oa-ink);
+  flex: none;
+}
+
+.streamDetail {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.streamRead {
+  flex: none;
+}
+
+/* ── The last build's own numbers ──────────────────────────────────────── */
+
+.reportBox {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* There is deliberately no "superseded" treatment for this panel. Dimming it
+   once a read answers past it was the first shape, and it was wrong: the cards
+   go stale, these numbers do not. They are the record of what one build did. */
+
+.reportTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.reportStat {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-r-inner);
+  background: var(--oa-bg-alt);
+}
+
+.reportLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--oa-muted-strong);
+}
+
+.reportValue {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.reportBody {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--oa-muted-strong);
+  max-width: 82ch;
+}
+
+/* ── Boxes: failure, caution, and the absence of an answer ─────────────────
+   Three shapes, because "the runtime refused", "something of ours may have
+   landed unseen" and "nobody has answered yet" are three different instructions
+   to the reader and must not look alike. */
+
+.errorBox,
+.warnBox,
+.stateBox {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--oa-r-card);
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid var(--oa-border);
+  background: var(--oa-surface);
+}
+
+.errorBox {
+  border-color: var(--oa-red);
+  background: var(--oa-soft-red);
+  color: var(--oa-red-ink);
+}
+
+.warnBox {
+  border-color: var(--oa-amber-border);
+  background: var(--oa-soft-amber);
+  color: var(--oa-amber-ink);
+}
+
+.stateBox {
+  border-style: dashed;
+  border-color: var(--oa-border-strong);
+  background: var(--oa-bg-alt);
+  color: var(--oa-ink);
+}
+
+.errorBox p,
+.warnBox p,
+.stateBox p {
+  margin: 0;
+  max-width: 82ch;
+}
+
+.boxTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* The runtime's verbatim sentence inside one of the boxes above. */
+.boxDetail {
+  font-family: var(--oa-mono);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+/* ── Jobs outside the plan ─────────────────────────────────────────────── */
+
+.straySection {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.strayList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strayRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-r-inner);
+  background: var(--oa-surface);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: var(--oa-mono);
+  font-size: 0.94em;
+}
