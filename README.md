@@ -1,5 +1,12 @@
 # Oriant
 
+> [!IMPORTANT]
+> **[Open the live Oriant deployment on ChatGPT Sites](https://oriant.denseaster32.chatgpt.site)**
+>
+> For a quick walkthrough, [try the Harborline discovery call](https://oriant.denseaster32.chatgpt.site/app/onboarding?demo=harborline) and select **Use sample answer** at each step, or [describe your own business](https://oriant.denseaster32.chatgpt.site/app/onboarding) by voice or text to get a tailored workforce plan.
+>
+> This deployment is private. Judges need an invitation and must sign in with the invited ChatGPT account.
+
 > Turns a conversation about your business into a working AI workforce — and
 > stops every agent short of the one thing that matters, so a person decides it.
 
